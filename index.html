@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b35">
+<title>The Secret Ocean Kingdom | Chinni</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --navy:#061b35;--blue:#0b4160;--cyan:#9df7f0;
+  --aqua:#5de4dc;--pearl:#fff0d0;--white:#f4ffff;--muted:#b9d9e4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:'DM Sans',sans-serif;color:var(--white);
+  background:radial-gradient(ellipse at 50% 100%,#12637a 0%,transparent 50%),
+  radial-gradient(ellipse at 10% 15%,#174d70 0%,transparent 40%),
+  linear-gradient(150deg,#041326,#082b48 55%,#061b35);
+}
+button{font:inherit}
+#ocean{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.light{
+  position:absolute;top:-30%;left:10%;width:80%;height:80%;
+  background:linear-gradient(120deg,transparent,#64f5e51b,#a5f8f533,transparent);
+  filter:blur(35px);transform:rotate(-20deg);
+  animation:waterLight 12s ease-in-out infinite alternate;
+}
+@keyframes waterLight{
+  from{transform:translateX(-8%) rotate(-20deg)}
+  to{transform:translateX(10%) rotate(15deg)}
+}
+.bubble-bg{
+  position:absolute;bottom:-40px;border:1px solid #b9ffff65;
+  background:#baffff12;border-radius:50%;animation:rise linear infinite;
+}
+@keyframes rise{
+  from{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:.7}90%{opacity:.5}
+  to{transform:translateY(-115vh) translateX(35px);opacity:0}
+}
+.sea-glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  filter:blur(65px);opacity:.18;animation:glowMove 10s ease-in-out infinite alternate;
+}
+.sea-glow.one{background:#38f0df;left:-90px;top:25%}
+.sea-glow.two{background:#77baff;right:-90px;bottom:5%;animation-delay:-4s}
+@keyframes glowMove{to{transform:translate(70px,-40px) scale(1.3)}}
+
+#app{
+  position:relative;z-index:2;height:100%;min-height:0;
+  display:flex;flex-direction:column;padding:clamp(8px,2vh,20px);
+}
+.topbar{
+  width:min(950px,100%);margin:0 auto 10px;display:flex;
+  justify-content:space-between;align-items:center;flex-shrink:0;gap:10px;
+}
+.brand{font-size:11px;letter-spacing:3px;font-weight:800;color:var(--cyan)}
+.step{color:#c0dce8;font-size:10px;letter-spacing:1.5px}
+.progress{
+  width:min(950px,100%);height:4px;margin:0 auto 10px;
+  border-radius:20px;overflow:hidden;background:#ffffff1c;flex-shrink:0;
+}
+.progress-fill{
+  height:100%;width:14.28%;
+  background:linear-gradient(90deg,#62e6d7,#fff0c5);
+  border-radius:20px;transition:width .6s ease;
+}
+.stage{width:min(950px,100%);flex:1;min-height:0;position:relative;margin:0 auto;perspective:1400px}
+.screen{
+  position:absolute;inset:0;display:none;justify-content:center;align-items:center;
+  overflow:hidden;padding:clamp(12px,3vw,35px);text-align:center;
+  border-radius:25px;border:1px solid #a4f8f32e;
+  background:linear-gradient(145deg,#ffffff12,#ffffff05);
+  box-shadow:0 25px 80px #0005,inset 0 1px #ffffff20;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transform-style:preserve-3d;
+}
+.screen.active{display:flex;animation:screenEnter .7s cubic-bezier(.2,.8,.2,1) both}
+.screen.exit{animation:screenExit .3s ease both}
+@keyframes screenEnter{
+  from{opacity:0;transform:rotateY(-14deg) translateX(45px) scale(.96)}
+  to{opacity:1;transform:rotateY(0) translateX(0) scale(1)}
+}
+@keyframes screenExit{to{opacity:0;transform:rotateY(12deg) translateX(-35px) scale(.96)}}
+.content{
+  width:100%;max-width:720px;max-height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:clamp(7px,1.6vh,15px);
+  position:relative;z-index:2;
+}
+.eyebrow{color:var(--pearl);font-size:10px;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+h1,h2,.serif{font-family:'Playfair Display',serif}
+h1{
+  font-size:clamp(36px,7vw,76px);line-height:1.08;
+  background:linear-gradient(100deg,#f6ffff,#9df7f0 48%,#fff0c5);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px #7df6e733);
+}
+h2{font-size:clamp(25px,4.5vw,43px);line-height:1.15;color:#f3ffff}
+p{font-size:clamp(12px,1.8vw,16px);line-height:1.75;color:var(--muted)}
+.subtitle{max-width:560px}
+.btn{
+  border:1px solid #c5fff5;border-radius:50px;padding:12px 24px;
+  background:linear-gradient(110deg,#a5f8ee,#fff0c9);color:#073044;
+  font-weight:800;font-size:12px;cursor:pointer;
+  box-shadow:0 8px 27px #72f2e733;transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 35px #72f2e766}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:#ffffff0c;color:white;border-color:#ffffff35;box-shadow:none}
+.btn:disabled{opacity:.25;cursor:not-allowed;transform:none}
+.nav{
+  width:min(950px,100%);margin:10px auto 0;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;gap:10px;
+}
+.nav .btn{padding:9px 18px}
+.nav-note{font-size:9px;letter-spacing:2px;color:#b9d9e4}
+.hero{
+  position:relative;width:clamp(130px,24vh,205px);height:clamp(130px,24vh,205px);
+  display:grid;place-items:center;transform-style:preserve-3d;
+  animation:heroFloat 4s ease-in-out infinite;
+}
+.hero-ring{
+  position:absolute;inset:5%;border-radius:50%;border:1px solid #a4fff088;
+  box-shadow:0 0 40px #71eee844,inset 0 0 30px #71eee822;
+  animation:spin 15s linear infinite;
+}
+.hero-ring:before,.hero-ring:after{content:"✦";position:absolute;color:var(--pearl);font-size:21px}
+.hero-ring:before{top:8%;left:14%}
+.hero-ring:after{right:12%;bottom:9%}
+.hero-emoji{
+  font-size:clamp(70px,13vh,110px);transform:translateZ(45px);
+  filter:drop-shadow(0 15px 15px #0006);animation:heroBounce 3s ease-in-out infinite;
+}
+@keyframes heroFloat{50%{transform:translateY(-9px) rotateY(8deg)}}
+@keyframes heroBounce{50%{transform:translateZ(45px) translateY(-10px) rotate(-6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.character-row{display:flex;justify-content:center;align-items:center;gap:clamp(15px,4vw,35px)}
+.character{
+  font-size:clamp(36px,7vh,65px);filter:drop-shadow(0 10px 12px #0005);
+  animation:seaDance 3s ease-in-out infinite;
+}
+.character:nth-child(2){animation-delay:-1s}
+.character:nth-child(3){animation-delay:-2s}
+@keyframes seaDance{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-11px) rotate(5deg)}
+}
+.pearl-card{
+  width:min(570px,100%);padding:clamp(13px,2.4vh,22px);border-radius:18px;
+  border:1px solid #b5fff03b;background:linear-gradient(145deg,#ffffff12,#ffffff06);
+  box-shadow:0 12px 30px #0003;transform:perspective(700px) rotateX(2deg);
+}
+.pearl-card p{font-family:'Playfair Display',serif;font-size:clamp(14px,2vw,18px);color:#f0fffc}
+.pearl-mark{font-size:26px;color:var(--pearl)}
+.quiz-box{
+  width:min(560px,100%);text-align:left;padding:clamp(12px,2.2vh,20px);
+  border:1px solid #b5fff03b;background:#ffffff0c;border-radius:18px;
+}
+.quiz-count{font-size:10px;color:var(--pearl);letter-spacing:2px;font-weight:800}
+.question{font-size:clamp(15px,2.2vw,21px);font-weight:700;color:#f5ffff;margin:9px 0 12px}
+.answers{display:grid;gap:8px}
+.answer{
+  padding:10px 13px;border-radius:11px;border:1px solid #ffffff2b;
+  background:#ffffff0a;color:#f3ffff;text-align:left;font-size:12px;
+  cursor:pointer;transition:.2s;
+}
+.answer:hover{background:#ffffff1b;transform:translateX(4px)}
+.answer.correct{background:#64e7b329;border-color:#9cf7c9}
+.answer.wrong{background:#ff999929;border-color:#ffaaaa}
+.feedback{min-height:20px;color:var(--pearl);font-size:11px;margin-top:8px}
+.result{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);color:var(--pearl)}
+.envelope{
+  position:relative;width:clamp(135px,20vh,175px);height:clamp(95px,14vh,120px);
+  cursor:pointer;filter:drop-shadow(0 14px 18px #0005);
+}
+.envelope-base{position:absolute;inset:0;border-radius:8px;background:#8ce5d8}
+.envelope-base:after{
+  content:"";position:absolute;inset:0;background:#c8fff0;
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+}
+.envelope-flap{
+  position:absolute;inset:0;background:#e2fff5;
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  transform-origin:top;transition:transform .7s;z-index:3;
+}
+.envelope.open .envelope-flap{transform:rotateX(180deg)}
+.envelope-heart{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:4;
+  font-size:34px;transition:.4s;
+}
+.envelope.open .envelope-heart{opacity:0;transform:scale(.4)}
+.letter-content{display:none;animation:pop .6s ease both}
+.letter-content.show{display:block}
+.letter{
+  width:min(520px,100%);padding:clamp(14px,2.4vh,23px);border-radius:17px;
+  background:linear-gradient(145deg,#f3fff8,#d8f5f1);box-shadow:0 18px 50px #0005;color:#23434a;
+}
+.letter h2{color:#23616a;font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.letter p{color:#35575b;font-size:clamp(11px,1.7vw,14px);line-height:1.65}
+.letter-sign{margin-top:9px;color:#337d78;font-weight:800;font-size:13px}
+@keyframes pop{
+  from{opacity:0;transform:translateY(15px) scale(.95)}
+  to{opacity:1;transform:none}
+}
+.chest-scene{width:210px;height:160px;display:grid;place-items:center;perspective:900px;cursor:pointer}
+.chest{
+  position:relative;width:145px;height:100px;transform-style:preserve-3d;
+  animation:chestFloat 3s ease-in-out infinite;
+}
+.chest-base{
+  position:absolute;bottom:0;width:145px;height:72px;border-radius:8px 8px 15px 15px;
+  background:linear-gradient(140deg,#c28b4f,#86552e);
+  box-shadow:inset -12px -8px 18px #40231355,0 18px 30px #0005;
+}
+.chest-base:before{
+  content:"";position:absolute;left:55px;top:0;width:32px;height:100%;
+  background:linear-gradient(90deg,#f5d68c,#fff0b6,#c28b4f);
+}
+.chest-lid{
+  position:absolute;top:0;left:0;width:145px;height:43px;
+  border-radius:65px 65px 5px 5px;background:linear-gradient(140deg,#e8ba72,#a56c38);
+  transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  box-shadow:inset -8px -5px 12px #57331555;z-index:3;
+}
+.chest-lid:before{
+  content:"";position:absolute;top:0;left:55px;width:32px;height:100%;
+  background:linear-gradient(90deg,#f5d68c,#fff0b6,#c28b4f);
+}
+.chest-lock{position:absolute;z-index:5;left:58px;top:55px;font-size:27px}
+.chest.open .chest-lid{transform:rotateX(115deg) translateY(-5px)}
+.chest.open{animation:none}
+@keyframes chestFloat{50%{transform:translateY(-8px) rotateY(7deg)}}
+.chest-message{display:none}
+.chest-message.show{display:block;animation:pop .6s ease both}
+.countdown{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,2vw,15px)}
+.time-unit{
+  min-width:clamp(60px,12vw,88px);padding:12px 8px;border-radius:14px;
+  border:1px solid #a9fff044;background:#ffffff0e;box-shadow:0 12px 25px #0003;
+}
+.time-unit strong{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:clamp(22px,4vw,34px);color:var(--pearl);
+}
+.time-unit span{font-size:9px;color:#c5e4e4;letter-spacing:1px}
+.final-title{animation:finalGlow 2s ease-in-out infinite alternate}
+@keyframes finalGlow{
+  from{filter:drop-shadow(0 0 5px #8af9e4)}
+  to{filter:drop-shadow(0 0 25px #fff0bd)}
+}
+.final-sign{font-size:13px;letter-spacing:2px;color:var(--pearl);font-weight:800}
+.confetti{
+  position:fixed;z-index:20;top:-25px;pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(850deg);opacity:0}}
+.decor{position:absolute;pointer-events:none;opacity:.75;animation:decorFloat 6s ease-in-out infinite}
+.decor.a{top:10%;left:5%;font-size:23px}
+.decor.b{top:18%;right:6%;font-size:22px;animation-delay:-2s}
+.decor.c{bottom:8%;left:8%;font-size:20px;animation-delay:-3s}
+.decor.d{bottom:9%;right:8%;font-size:24px;animation-delay:-1s}
+@keyframes decorFloat{50%{transform:translateY(-13px) rotate(14deg)}}
+
+@media(max-height:650px){
+  #app{padding:7px}.topbar,.progress{margin-bottom:6px}.nav{margin-top:6px}
+  .screen{padding:10px}.content{gap:6px}.hero{width:105px;height:105px}
+  .hero-emoji{font-size:65px}.pearl-card,.quiz-box,.letter{padding:10px}
+  .chest-scene{height:120px}
+}
+@media(max-width:480px){
+  .screen{border-radius:18px;padding:12px}
+  .brand{font-size:9px;letter-spacing:2px}.step{font-size:8px}
+  .nav .btn{padding:8px 14px;font-size:11px}
+  .nav-note{font-size:8px;letter-spacing:1px}
+  .pearl-card,.quiz-box{width:100%}
+  .decor.a,.decor.c{left:2%}.decor.b,.decor.d{right:2%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div id="ocean">
+  <div class="light"></div>
+  <div class="sea-glow one"></div>
+  <div class="sea-glow two"></div>
+</div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">THE SECRET OCEAN KINGDOM</div>
+    <div class="step" id="stepLabel">A MAGICAL BEGINNING</div>
+  </header>
+
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <section class="screen active" data-title="A MAGICAL BEGINNING">
+      <span class="decor a">✦</span><span class="decor b">🫧</span>
+      <span class="decor c">🐚</span><span class="decor d">✨</span>
+      <div class="content">
+        <div class="eyebrow">Beneath the sparkling waves</div>
+        <div class="hero"><div class="hero-ring"></div><div class="hero-emoji">🧜‍♀️</div></div>
+        <div class="eyebrow">A magical place made for</div>
+        <h1>Chinni</h1>
+        <p class="subtitle">Somewhere beneath the stars and sparkling waves, there is a little world filled with surprises, smiles and friendship.</p>
+        <button class="btn" onclick="nextScreen()">Discover the Magic 🌊</button>
+      </div>
+    </section>
+
+    <section class="screen" data-title="A TREASURE CALLED FRIENDSHIP">
+      <div class="content">
+        <div class="eyebrow">More precious than pearls</div>
+        <div class="character-row"><span class="character">🐬</span><span class="character">🐢</span><span class="character">🐠</span></div>
+        <h2>Our friendship is a little treasure</h2>
+        <div class="pearl-card">
+          <div class="pearl-mark">“</div>
+          <p>The best memories are made from ordinary moments that become unforgettable simply because we shared them.</p>
+        </div>
+        <div class="pearl-card">
+          <p>Even a silly conversation can turn a tiring day around; that's one of the little gifts of having a true friend.</p>
+        </div>
+        <p>Some treasures cannot be found in the ocean. Some are found in the people we meet. ♡</p>
+      </div>
+    </section>
+
+    <section class="screen" data-title="A FRIENDSHIP CHALLENGE">
+      <div class="content">
+        <div class="eyebrow">A little fun under the sea</div>
+        <h2>How Well Do You Know Us? 🐬</h2>
+        <p>Three little questions, just for you!</p>
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-count" id="quizCount">QUESTION 1 OF 3</div>
+          <div class="question" id="question"></div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <button class="btn" id="quizNext" onclick="nextQuestion()" style="display:none;margin-top:8px">Next Question →</button>
+        </div>
+        <div id="quizResult" style="display:none">
+          <div class="result" id="resultText"></div>
+          <p>You're always my favourite quiz partner! ♡</p>
+          <button class="btn" onclick="restartQuiz()">Try Again ↻</button>
+        </div>
+        <div class="character-row"><span class="character">🦀</span><span class="character">🐙</span><span class="character">🐬</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-title="A MESSAGE IN A BOTTLE">
+      <div class="content">
+        <div class="eyebrow">A message carried by the waves</div>
+        <h2>A Little Message For You 💌</h2>
+        <p>Something special is waiting inside.</p>
+        <div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open your letter">
+          <div class="envelope-base"></div><div class="envelope-flap"></div><div class="envelope-heart">💙</div>
+        </div>
+        <p id="letterHint">Tap the message to open it</p>
+        <div class="letter-content" id="letterContent">
+          <div class="letter">
+            <h2>Dear Chinni,</h2>
+            <p>I hope you always find reasons to smile, courage to follow your dreams, and peace even on difficult days.</p>
+            <p>Take care of yourself, eat on time, and never keep your worries locked inside. You can always talk to me. You don't have to face everything alone.</p>
+            <p>I wish you endless happiness, good health and beautiful memories ahead.</p>
+            <div class="letter-sign">Your Best Friend, Nani ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-title="THE SECRET TREASURE">
+      <div class="content">
+        <div class="eyebrow">A treasure from the ocean floor</div>
+        <h2>A Secret Treasure For You 🎁</h2>
+        <p>Something lovely is hidden inside this chest.</p>
+        <div class="chest-scene" onclick="openChest()" role="button" tabindex="0" aria-label="Open treasure chest">
+          <div class="chest" id="chest">
+            <div class="chest-lid"></div><div class="chest-base"></div><div class="chest-lock">🔒</div>
+          </div>
+        </div>
+        <p id="chestHint">Tap the treasure chest to open it</p>
+        <div class="chest-message" id="chestMessage">
+          <h2>✨ Your treasure is a wish ✨</h2>
+          <p>May your life shine brighter than the most beautiful pearl. May you discover new dreams, new adventures and countless reasons to be happy.</p>
+          <p>Keep shining, Chinni! 🩵</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-title="COUNTING THE MOMENTS">
+      <div class="content">
+        <div class="eyebrow">The ocean is getting ready</div>
+        <div class="hero" style="width:125px;height:125px"><div class="hero-ring"></div><div class="hero-emoji">🎂</div></div>
+        <h2>Your Special Day Is Getting Closer!</h2>
+        <p>26 December 2026 · A day worth celebrating.</p>
+        <div class="countdown">
+          <div class="time-unit"><strong id="days">00</strong><span>DAYS</span></div>
+          <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+          <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+          <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p>Until your day arrives, keep collecting little moments of happiness. ♡</p>
+      </div>
+    </section>
+
+    <section class="screen" data-title="A WISH FOR CHINNI">
+      <div class="content">
+        <div class="eyebrow">From the bottom of my heart</div>
+        <div class="character-row"><span class="character">🐬</span><span class="character">🧜‍♀️</span><span class="character">🐢</span></div>
+        <h1 class="final-title" style="font-size:clamp(34px,7vw,68px)">Advance Happy Birthday!</h1>
+        <h2>Chinni 🩵</h2>
+        <p class="subtitle">May every wave bring you new happiness, every sunrise bring you hope, and every dream lead you towards something wonderful.</p>
+        <div class="pearl-card"><p>Thank you for being a part of my story. Here's to more laughter, more memories, and a friendship that keeps growing.</p></div>
+        <div class="final-sign">Your Best Friend, Nani ♡</div>
+        <button class="btn" onclick="celebrate()">Make the Ocean Sparkle ✨</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nav">
+    <button class="btn secondary" id="backBtn" onclick="prevScreen()" disabled>← Back</button>
+    <div class="nav-note">A WORLD OF FRIENDSHIP ♡</div>
+    <button class="btn" id="nextBtn" onclick="nextScreen()">Next →</button>
+  </footer>
+</div>
+
+<script>
+const ocean=document.getElementById('ocean');
+for(let i=0;i<32;i++){
+  const bubble=document.createElement('span');
+  bubble.className='bubble-bg';
+  const size=5+Math.random()*22;
+  bubble.style.width=size+'px';
+  bubble.style.height=size+'px';
+  bubble.style.left=Math.random()*100+'%';
+  bubble.style.animationDuration=(7+Math.random()*12)+'s';
+  bubble.style.animationDelay=(-Math.random()*15)+'s';
+  ocean.appendChild(bubble);
+}
+
+const screens=[...document.querySelectorAll('.screen')];
+let current=0,changing=false;
+
+function updateNavigation(){
+  document.getElementById('backBtn').disabled=current===0;
+  const next=document.getElementById('nextBtn');
+  next.disabled=current===screens.length-1;
+  next.style.visibility=current===screens.length-1?'hidden':'visible';
+  document.getElementById('stepLabel').textContent=screens[current].dataset.title;
+  document.getElementById('progressFill').style.width=((current+1)/screens.length*100)+'%';
+}
+function showScreen(index){
+  if(changing||index<0||index>=screens.length||index===current)return;
+  changing=true;
+  const oldScreen=screens[current],newScreen=screens[index];
+  oldScreen.classList.remove('active');
+  oldScreen.classList.add('exit');
+  setTimeout(()=>{
+    oldScreen.classList.remove('exit');
+    newScreen.classList.add('active');
+    current=index;
+    updateNavigation();
+    changing=false;
+    if(current===screens.length-1)celebrate();
+  },300);
+}
+function nextScreen(){showScreen(current+1)}
+function prevScreen(){showScreen(current-1)}
+updateNavigation();
+
+const questions=[
+  {
+    question:'When we remember a funny moment, what should we do?',
+    answers:['Laugh about it all over again','Pretend it never happened','Keep the story a secret forever'],
+    correct:0,
+    message:'Yes! The best memories deserve unlimited replays. 🐬'
+  },
+  {
+    question:'If your friend has exciting news, what is the nicest response?',
+    answers:['Change the topic quickly','Celebrate their little victory','Compare it with someone else'],
+    correct:1,
+    message:'Absolutely! A friend makes room for your happiness. ✨'
+  },
+  {
+    question:'What can make a simple friendship day memorable?',
+    answers:['A perfect expensive plan','Doing everything the same way','A small surprise and a lot of laughter'],
+    correct:2,
+    message:'Exactly! It is the thought and shared laughter that count. 🩵'
+  }
+];
+
+let questionIndex=0,score=0,answered=false;
+function renderQuestion(){
+  answered=false;
+  const q=questions[questionIndex];
+  document.getElementById('quizCount').textContent=`QUESTION ${questionIndex+1} OF ${questions.length}`;
+  document.getElementById('question').textContent=q.question;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('quizNext').style.display='none';
+  const answers=document.getElementById('answers');
+  answers.innerHTML='';
+  q.answers.forEach((answer,index)=>{
+    const button=document.createElement('button');
+    button.className='answer';
+    button.textContent=answer;
+    button.onclick=()=>chooseAnswer(index,button);
+    answers.appendChild(button);
+  });
+}
+function chooseAnswer(choice,button){
+  if(answered)return;
+  answered=true;
+  const q=questions[questionIndex];
+  const allButtons=[...document.querySelectorAll('.answer')];
+  allButtons.forEach((b,index)=>{
+    b.disabled=true;
+    if(index===q.correct)b.classList.add('correct');
+  });
+  if(choice===q.correct){
+    score++;
+    document.getElementById('feedback').textContent=q.message;
+  }else{
+    button.classList.add('wrong');
+    document.getElementById('feedback').textContent='A little miss! The correct answer is highlighted. 🩵';
+  }
+  const next=document.getElementById('quizNext');
+  next.style.display='inline-block';
+  next.textContent=questionIndex===questions.length-1?'See My Result ✨':'Next Question →';
+}
+function nextQuestion(){
+  if(!answered)return;
+  questionIndex++;
+  if(questionIndex<questions.length){
+    renderQuestion();
+  }else{
+    document.getElementById('quizBox').style.display='none';
+    document.getElementById('quizResult').style.display='block';
+    document.getElementById('resultText').textContent=`You got ${score} out of ${questions.length}! 🐬`;
+  }
+}
+function restartQuiz(){
+  questionIndex=0;score=0;
+  document.getElementById('quizBox').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  renderQuestion();
+}
+renderQuestion();
+
+function openLetter(){
+  const envelope=document.getElementById('envelope');
+  if(envelope.classList.contains('open'))return;
+  envelope.classList.add('open');
+  document.getElementById('letterHint').textContent='A little message from Nani ♡';
+  setTimeout(()=>document.getElementById('letterContent').classList.add('show'),550);
+}
+function openChest(){
+  const chest=document.getElementById('chest');
+  if(chest.classList.contains('open'))return;
+  chest.classList.add('open');
+  document.getElementById('chestHint').textContent='Your little treasure has been revealed!';
+  setTimeout(()=>document.getElementById('chestMessage').classList.add('show'),500);
+}
+
+function updateCountdown(){
+  const target=new Date('2026-12-26T00:00:00+05:30').getTime();
+  let remaining=target-Date.now();
+  if(remaining<0)remaining=0;
+  const days=Math.floor(remaining/86400000);
+  const hours=Math.floor((remaining%86400000)/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  document.getElementById('days').textContent=String(days).padStart(2,'0');
+  document.getElementById('hours').textContent=String(hours).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(seconds).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+let celebrationRunning=false;
+function celebrate(){
+  if(celebrationRunning)return;
+  celebrationRunning=true;
+  const symbols=['✦','♡','✧','🫧','🐚','✨','🩵','⭐'];
+  for(let i=0;i<65;i++){
+    const piece=document.createElement('span');
+    piece.className='confetti';
+    piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.fontSize=(11+Math.random()*17)+'px';
+    piece.style.color=['#a5fff0','#fff0c5','#8ad9ff','#ffffff'][Math.floor(Math.random()*4)];
+    piece.style.animationDuration=(3+Math.random()*4)+'s';
+    piece.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),8500);
+  }
+  setTimeout(()=>{celebrationRunning=false},3000);
+}
+
+document.getElementById('envelope').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
+});
+document.querySelector('.chest-scene').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openChest()}
+});
+</script>
+</body>
+</html>
